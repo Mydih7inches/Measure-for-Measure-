@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Measure for Measure — Interactive Guide</title>
+  <style>
+    :root {
+      --bg: #111317;
+      --panel: #1a1e26;
+      --text: #eef1f6;
+      --muted: #a6b0c2;
+      --accent: #d4a359;
+      --border: #2c3340;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    header {
+      padding: 56px 20px 36px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, #1b202b, var(--bg));
+    }
+    header h1 { margin: 0 0 10px; font-size: clamp(1.8rem, 4vw, 2.8rem); color: var(--accent); }
+    header p { max-width: 640px; margin: 0 auto; color: var(--muted); }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 16px;
+      position: sticky;
+      top: 0;
+      background: rgba(17, 19, 23, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    nav button {
+      background: var(--panel);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    nav button.active, nav button:hover {
+      background: var(--accent);
+      color: #111317;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+    main { max-width: 860px; margin: 0 auto; padding: 32px 20px 72px; }
+    section { display: none; }
+    section.active { display: block; }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .card h3 { margin: 0 0 8px; color: var(--accent); }
+    blockquote {
+      margin: 16px 0;
+      padding: 12px 18px;
+      border-left: 3px solid var(--accent);
+      color: var(--muted);
+      background: rgba(255,255,255,0.02);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Measure for Measure</h1>
+    <p>An interactive introduction to William Shakespeare's problem play—exploring plot, characters, and tensions between justice, mercy, and hypocrisy.</p>
+  </header>
+
+  <nav id="tabs">
+    <button class="active" data-tab="overview">Overview</button>
+    <button data-tab="characters">Characters</button>
+    <button data-tab="themes">Themes</button>
+    <button data-tab="quotes">Key Lines</button>
+  </nav>
+
+  <main>
+    <section id="overview" class="active">
+      <div class="card">
+        <h3>Premise</h3>
+        <p>Duke Vincentio temporarily hands authority over Vienna to his strict deputy Angelo, claiming he is traveling abroad—only to stay behind in disguise as Friar Lodowick to observe how power is used.</p>
+      </div>
+      <div class="card">
+        <h3>The Moral Trap</h3>
+        <p>When Claudio is sentenced to death under a revived anti-fornication law, his sister Isabella pleads for his life. Angelo offers mercy only in exchange for sexual compliance, exposing the gap between public rigor and private corruption.</p>
+      </div>
+    </section>
+
+    <section id="characters">
+      <div class="card">
+        <h3>Duke Vincentio</h3>
+        <p>Vienna's ruler who engineers surveillance and resolutions from behind a friar's habit, raising questions about accountability and theatrical control.</p>
+      </div>
+      <div class="card">
+        <h3>Angelo</h3>
+        <p>The austere deputy whose demand for absolute law collapses into coercion when confronted with desire.</p>
+      </div>
+      <div class="card">
+        <h3>Isabella</h3>
+        <p>A novice preparing to enter a strict order, forced to weigh her brother's survival against bodily autonomy and moral integrity.</p>
+      </div>
+    </section>
+
+    <section id="themes">
+      <div class="card">
+        <h3>Justice vs. Mercy</h3>
+        <p>Unchecked severity breeds cruelty; unchecked leniency erodes trust. The play refuses a neat formula for balancing both.</p>
+      </div>
+      <div class="card">
+        <h3>Hypocrisy &amp; Power</h3>
+        <p>Institutional authority often shields double standards—making moral certainty itself suspect.</p>
+      </div>
+    </section>
+
+    <section id="quotes">
+      <div class="card">
+        <blockquote>"O, it is excellent / To have a giant's strength; but it is tyrannous / To use it like a giant." — Act II, Scene 2</blockquote>
+        <blockquote>"Condition, object, and circumcision: / Law is not for the righteous." — Framing the play's core irony around judgment.</blockquote>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const buttons = document.querySelectorAll('#tabs button');
+    const sections = document.querySelectorAll('main section');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        sections.forEach(s => s.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
